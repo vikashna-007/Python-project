@@ -361,22 +361,38 @@ def show_all_parked():
 
 #Display complete parking history
 def show_all_history():
-    records = read_file(HISTORY_FILE)
+    print("\n--- COMPLETE PARKING DETAILS ---")
 
-    print("\n--- COMPLETE PARKING HISTORY ---")
-    if not records:
-        print("No history found!")
-        return
+    # Exited vehicles
+    history = read_file(HISTORY_FILE)
 
-    for r in records:
-        print("Date:", r[0])
-        print("Vehicle No:", r[1])
-        print("Type:", r[2])
-        print("Entry:", r[3])
-        print("Exit:", r[4])
-        print("Fee: Rs.", r[5])
-        print("--------------------")
+    print("\n--- EXITED VEHICLES ---")
+    if not history:
+        print("No exited vehicles!")
+    else:
+        for r in history:
+            print("Date:", r[0])
+            print("Vehicle No:", r[1])
+            print("Type:", r[2])
+            print("Entry:", r[3])
+            print("Exit:", r[4])
+            print("Fee: Rs.", r[5])
+            print("--------------------")
 
+    # Vehicles still inside
+    parked = read_file(PARKED_FILE)
+
+    print("\n--- VEHICLES CURRENTLY INSIDE ---")
+    if not parked:
+        print("No vehicles inside!")
+    else:
+        for r in parked:
+            print("Slot:", r[0])
+            print("Vehicle No:", r[1])
+            print("Type:", r[2])
+            print("Entry Time:", r[3])
+            print("Status: Still Parked")
+            print("--------------------")
 
 
 
