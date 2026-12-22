@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 CAR_LIMIT = 20
 BIKE_LIMIT = 30
 CAR_FIRST = 30
